@@ -7,7 +7,8 @@ Notes pour Claude Code (et pour toute personne qui modifie ce projet).
 Application Windows de suivi de stock de filaments Bambu Lab, en français. Un seul exécutable Go, sans installation :
 
 - il démarre un petit serveur HTTP sur `127.0.0.1:47123` ;
-- il ouvre l'interface dans une fenêtre Edge (ou Chrome) en mode `--app`, avec un profil dédié dans `%LOCALAPPDATA%\StockFilaments\fenetre` ;
+- il ouvre l'interface dans sa propre fenêtre WebView2 (bibliothèque `github.com/jchv/go-webview2`, sans cgo ; données du composant dans `%LOCALAPPDATA%\StockFilaments\webview`), pour que l'épinglage à la barre des tâches épingle bien l'application ;
+- si WebView2 manque, il se rabat sur une fenêtre Edge (ou Chrome) en mode `--app` avec un profil dédié dans `%LOCALAPPDATA%\StockFilaments\fenetre`, sinon sur le navigateur par défaut ;
 - il s'arrête quand la fenêtre se ferme (ou, avec le navigateur par défaut, quand la page n'envoie plus de signal de vie pendant 45 s) ;
 - si le port est déjà pris, l'application tourne déjà : il ouvre seulement une nouvelle fenêtre.
 
@@ -24,10 +25,11 @@ L'application a été faite pour l'atelier de son auteur (une P3C, des caisses e
 
 - `main.go` : serveur, enregistrement, ouverture de la fenêtre. `web/index.html` est intégré dans l'exe avec `go:embed`.
 - `hide_windows.go` / `hide_other.go` : masquent la console des processus lancés sous Windows.
+- `window_windows.go` / `window_other.go` : fenêtre WebView2 et icône de la fenêtre (logo `web/logo.png` intégré, posé avec `WM_SETICON`). Le fil principal est verrouillé (`runtime.LockOSThread`) pour la fenêtre.
 - `web/index.html` : toute l'interface (HTML, CSS et JavaScript en un seul fichier, sans bibliothèque ni étape de build).
 - `telechargement/Stock-filaments-Windows.zip` : l'exe prêt à l'emploi (avec LISEZMOI.txt et le logo), lié depuis le README. À reconstruire et remplacer à chaque nouvelle version.
 - `docs/` : captures d'écran du README.
-- `icon/` : logo (SVG source et PNG). Le logo est intégré à la page en favicon `data:` ; l'exe lui-même n'a pas encore d'icône.
+- `icon/` : logo (SVG source et PNG). Le logo est intégré à la page en favicon `data:` et sert d'icône de fenêtre ; le fichier exe lui-même n'a pas encore d'icône (il faudrait une ressource Windows `.syso`).
 
 ## API locale (main.go)
 

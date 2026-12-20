@@ -46,7 +46,7 @@ Claude lit le CLAUDE.md, qui lui explique comment le projet est organisé, puis 
 2. Le décompresser, puis double-cliquer sur `Stock filaments.exe`. Rien à installer.
 3. Au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur », car l'application n'est pas signée : cliquer sur « Informations complémentaires » puis « Exécuter quand même ».
 
-L'application s'ouvre dans une fenêtre Microsoft Edge (déjà présent sur Windows), sans barre d'adresse.
+L'application s'ouvre dans sa propre fenêtre « Stock filaments » (affichage WebView2, inclus dans Windows 10 et 11). On peut l'épingler à la barre des tâches : clic droit sur son icône, puis « Épingler à la barre des tâches ».
 
 ## Où sont mes données ?
 

@@ -38,7 +38,9 @@ func main() {
 	ln, err := net.Listen("tcp", "127.0.0.1:"+port)
 	if err != nil {
 		// Déjà lancée : on ouvre seulement une fenêtre de plus.
-		openWindow(url)
+		if !openNative(url) {
+			openWindow(url)
+		}
 		return
 	}
 	setupDirs()
@@ -105,8 +107,14 @@ func main() {
 
 	go http.Serve(ln, mux)
 
-	// Ouvre la fenêtre. Si Edge tourne dans son propre profil, on s'arrête
-	// quand la fenêtre se ferme ; sinon on surveille les signaux de vie de la page.
+	// Fenêtre de l'application elle-même (WebView2) : on s'arrête à sa fermeture.
+	if openNative(url) {
+		logf("fenêtre fermée, arrêt")
+		return
+	}
+	// Sinon, fenêtre Edge en mode application : si Edge tourne dans son propre
+	// profil, on s'arrête quand la fenêtre se ferme ; sinon on surveille les
+	// signaux de vie de la page.
 	start := time.Now()
 	cmd := openWindow(url)
 	if cmd != nil {
