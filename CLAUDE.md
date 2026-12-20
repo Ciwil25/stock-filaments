@@ -29,7 +29,8 @@ L'application a été faite pour l'atelier de son auteur (une P3C, des caisses e
 - `web/index.html` : toute l'interface (HTML, CSS et JavaScript en un seul fichier, sans bibliothèque ni étape de build).
 - `telechargement/Stock-filaments-Windows.zip` : l'exe prêt à l'emploi (avec LISEZMOI.txt et le logo), lié depuis le README. À reconstruire et remplacer à chaque nouvelle version.
 - `docs/` : captures d'écran du README.
-- `icon/` : logo (SVG source et PNG). Le logo est intégré à la page en favicon `data:` et sert d'icône de fenêtre ; le fichier exe lui-même n'a pas encore d'icône (il faudrait une ressource Windows `.syso`).
+- `icon/` : logo (SVG source et PNG). Le logo est intégré à la page en favicon `data:` et sert d'icône de fenêtre.
+- `rsrc_windows_amd64.syso` : icône et informations du fichier exe, liées automatiquement par `go build` pour Windows. Pour changer l'icône : `go run github.com/tc-hib/go-winres@v0.3.3 simply --icon icon/logo-256.png --manifest gui --product-name "Stock filaments" --arch amd64`.
 
 ## API locale (main.go)
 
