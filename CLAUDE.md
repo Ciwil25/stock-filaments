@@ -11,6 +11,15 @@ Application Windows de suivi de stock de filaments Bambu Lab, en français. Un s
 - il s'arrête quand la fenêtre se ferme (ou, avec le navigateur par défaut, quand la page n'envoie plus de signal de vie pendant 45 s) ;
 - si le port est déjà pris, l'application tourne déjà : il ouvre seulement une nouvelle fenêtre.
 
+## Un projet fait pour être adapté
+
+L'application a été faite pour l'atelier de son auteur (une P3C, des caisses en bois). Les personnes qui récupèrent le projet sont invitées à l'adapter entièrement à leur usage : renommer ou remplacer l'onglet « Mes caisses », ajouter des marques, des machines, des champs ou des onglets, changer la langue ou le style. Quand on te demande ce genre de changement :
+
+- fais-le franchement, sans chercher à garder les choix de l'auteur, sauf ceux de la section « Conventions » qui protègent les données (identifiants, lecture des anciens fichiers, `esc()`) ;
+- renommer un onglet ou un mot dans l'interface ne demande pas de renommer les clés du fichier de données (`boites`, `rangement`…) ; si tu les changes quand même, garde la lecture de l'ancien format dans `clean*()` ;
+- pour une nouvelle marque de filament, ajoute des gammes dans `const C` avec un préfixe de marque dans le nom de gamme (par ex. `Polymaker PLA`) pour ne pas créer d'identifiants en double ;
+- termine en refabriquant l'exécutable (voir « Compiler et tester ») et, si le dépôt en contient un, en remplaçant le zip de `telechargement/`.
+
 ## Fichiers
 
 - `main.go` : serveur, enregistrement, ouverture de la fenêtre. `web/index.html` est intégré dans l'exe avec `go:embed`.

@@ -14,6 +14,24 @@ Petite application Windows pour savoir quelles bobines de filament Bambu Lab on 
 - **Mes machines** : on ajoute ses imprimantes (A1 mini, A1, P1S, P2S, P3C, X1C, H2D, H3C…) et on indique quelle bobine est dans chaque emplacement de l'AMS ou en bobine externe. Sur l'étagère, ces bobines portent l'étiquette « dans P3C ».
 - **Mes caisses** : on ajoute ses caisses de rangement, on leur donne une couleur et on y range ses bobines. Sur l'étagère, le petit numéro coloré en bas à gauche d'une bobine indique sa caisse.
 
+## Fait pour mon atelier, 100 % personnalisable
+
+Cette application a été faite **pour mon usage à moi** : une imprimante P3C, des bobines Bambu Lab et des caisses en bois rangées dans deux meubles. Les onglets, les mots et le fonctionnement correspondent à ma façon de ranger.
+
+**Tout peut être changé pour coller à ton atelier**, rien n'est figé :
+
+- dans l'application, sans toucher au code : tes machines, tes caisses (nom, nombre, couleur) et ton stock ;
+- dans le code, avec l'aide du fichier [CLAUDE.md](CLAUDE.md) : renommer ou remplacer l'onglet « Mes caisses » (tiroirs, étagères, boîtes sèches…), ajouter d'autres marques de filament, d'autres machines, d'autres onglets, changer les couleurs ou les textes.
+
+Le plus simple : récupère le projet, ouvre-le avec [Claude Code](https://claude.com/claude-code) et demande ce que tu veux, par exemple :
+
+- « Remplace l'onglet Mes caisses par Mes tiroirs, avec 6 tiroirs par défaut. »
+- « Ajoute les filaments PLA de la marque Polymaker au catalogue. »
+- « Ajoute un champ prix et date d'achat sur chaque bobine. »
+- « Mets l'interface en anglais. »
+
+Claude lit le CLAUDE.md, qui lui explique comment le projet est organisé, puis fait la modification et refabrique l'exécutable.
+
 ## Aperçu
 
 | Mes machines | Mes caisses |
@@ -53,7 +71,7 @@ Pour tester l'interface sous Linux ou macOS : `go run .`, puis ouvrir http://127
 
 ## Modifier l'application
 
-Le projet est volontairement simple : toute l'interface est dans `web/index.html`, et `main.go` ne fait que l'afficher et enregistrer le fichier. Le fichier [CLAUDE.md](CLAUDE.md) décrit l'organisation du code, pour modifier l'application soi-même ou avec Claude Code.
+Voir aussi « Fait pour mon atelier, 100 % personnalisable » plus haut. Le projet est volontairement simple : toute l'interface est dans `web/index.html`, et `main.go` ne fait que l'afficher et enregistrer le fichier. Le fichier [CLAUDE.md](CLAUDE.md) décrit l'organisation du code, pour modifier l'application soi-même ou avec Claude Code.
 
 ## Avertissement
 
