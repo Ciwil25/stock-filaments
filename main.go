@@ -30,6 +30,7 @@ var (
 	dataFile  string
 	backupDir string
 	lastPing  = time.Now()
+	byeAt     *time.Time
 	pingMu    sync.Mutex
 )
 
@@ -41,7 +42,7 @@ func main() {
 		if !openNative(url) {
 			openWindow(url)
 		}
-		return
+		os.Exit(0)
 	}
 	setupDirs()
 	logf("démarrage, données dans %s", dataFile)
@@ -59,9 +60,19 @@ func main() {
 	mux.HandleFunc("/api/info", guard(func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, map[string]string{"file": dataFile, "backups": backupDir})
 	}))
+	mux.HandleFunc("/api/bye", guard(func(w http.ResponseWriter, r *http.Request) {
+		// La page se ferme : on s'arrête dans 3 s, sauf si elle se recharge et
+		// renvoie un signal de vie entre-temps.
+		pingMu.Lock()
+		now := time.Now()
+		byeAt = &now
+		pingMu.Unlock()
+		w.WriteHeader(http.StatusNoContent)
+	}))
 	mux.HandleFunc("/api/ping", guard(func(w http.ResponseWriter, r *http.Request) {
 		pingMu.Lock()
 		lastPing = time.Now()
+		byeAt = nil
 		pingMu.Unlock()
 		w.WriteHeader(http.StatusNoContent)
 	}))
@@ -110,7 +121,7 @@ func main() {
 	// Fenêtre de l'application elle-même (WebView2) : on s'arrête à sa fermeture.
 	if openNative(url) {
 		logf("fenêtre fermée, arrêt")
-		return
+		os.Exit(0)
 	}
 	// Sinon, fenêtre Edge en mode application : si Edge tourne dans son propre
 	// profil, on s'arrête quand la fenêtre se ferme ; sinon on surveille les
@@ -121,15 +132,16 @@ func main() {
 		cmd.Wait()
 		if time.Since(start) > 5*time.Second {
 			logf("fenêtre fermée, arrêt")
-			return
+			os.Exit(0)
 		}
 	}
 	for {
-		time.Sleep(5 * time.Second)
+		time.Sleep(2 * time.Second)
 		pingMu.Lock()
 		idle := time.Since(lastPing)
+		closing := byeAt != nil && time.Since(*byeAt) > 3*time.Second && idle > 3*time.Second
 		pingMu.Unlock()
-		if idle > 45*time.Second {
+		if idle > 15*time.Second || closing {
 			logf("plus de fenêtre ouverte, arrêt")
 			return
 		}

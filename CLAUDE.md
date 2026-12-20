@@ -9,7 +9,7 @@ Application Windows de suivi de stock de filaments Bambu Lab, en français. Un s
 - il démarre un petit serveur HTTP sur `127.0.0.1:47123` ;
 - il ouvre l'interface dans sa propre fenêtre WebView2 (bibliothèque `github.com/jchv/go-webview2`, sans cgo ; données du composant dans `%LOCALAPPDATA%\StockFilaments\webview`), pour que l'épinglage à la barre des tâches épingle bien l'application ;
 - si WebView2 manque, il se rabat sur une fenêtre Edge (ou Chrome) en mode `--app` avec un profil dédié dans `%LOCALAPPDATA%\StockFilaments\fenetre`, sinon sur le navigateur par défaut ;
-- il s'arrête quand la fenêtre se ferme (ou, avec le navigateur par défaut, quand la page n'envoie plus de signal de vie pendant 45 s) ;
+- il s'arrête (`os.Exit`) dès que sa fenêtre se ferme ; en mode Edge ou navigateur, la page envoie `/api/bye` en se fermant (arrêt 3 s après, sauf nouveau signal de vie) et un signal de vie toutes les 3 s (arrêt après 15 s sans signal) ;
 - si le port est déjà pris, l'application tourne déjà : il ouvre seulement une nouvelle fenêtre.
 
 ## Un projet fait pour être adapté
@@ -41,6 +41,7 @@ Toutes les routes refusent un `Host` autre que `127.0.0.1:47123` ou `localhost:4
 - `PUT /api/stock` : remplace le fichier. Le corps doit contenir un objet `stock` ; tous les autres champs sont conservés tels quels. Écriture atomique (fichier `.tmp` puis renommage) ; avant la première écriture du jour, l'ancien fichier est copié dans `sauvegardes/stock-AAAA-MM-JJ.json` (60 gardés).
 - `GET /api/info` : chemins du fichier et du dossier de sauvegardes.
 - `POST /api/ping` : signal de vie de la page.
+- `POST /api/bye` : la page se ferme.
 
 Données : `Documents\Stock filaments\stock-filaments.json`. Journal : `journal.txt` dans le même dossier.
 
