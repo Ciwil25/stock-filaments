@@ -16,6 +16,8 @@ Application Windows de suivi de stock de filaments Bambu Lab, en français. Un s
 - `main.go` : serveur, enregistrement, ouverture de la fenêtre. `web/index.html` est intégré dans l'exe avec `go:embed`.
 - `hide_windows.go` / `hide_other.go` : masquent la console des processus lancés sous Windows.
 - `web/index.html` : toute l'interface (HTML, CSS et JavaScript en un seul fichier, sans bibliothèque ni étape de build).
+- `telechargement/Stock-filaments-Windows.zip` : l'exe prêt à l'emploi (avec LISEZMOI.txt et le logo), lié depuis le README. À reconstruire et remplacer à chaque nouvelle version.
+- `docs/` : captures d'écran du README.
 - `icon/` : logo (SVG source et PNG). Le logo est intégré à la page en favicon `data:` ; l'exe lui-même n'a pas encore d'icône.
 
 ## API locale (main.go)

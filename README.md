@@ -2,7 +2,11 @@
 
 Petite application Windows pour savoir quelles bobines de filament Bambu Lab on a, où elles sont rangées et lesquelles sont chargées dans les imprimantes.
 
-![Logo](icon/logo-256.png)
+<img src="icon/logo-256.png" alt="Logo" width="96">
+
+**[Télécharger pour Windows (zip)](https://github.com/Ciwil25/stock-filaments/raw/main/telechargement/Stock-filaments-Windows.zip)**
+
+![L'étagère](docs/etagere.png)
 
 ## Ce qu'elle fait
 
@@ -10,9 +14,17 @@ Petite application Windows pour savoir quelles bobines de filament Bambu Lab on 
 - **Mes machines** : on ajoute ses imprimantes (A1 mini, A1, P1S, P2S, P3C, X1C, H2D, H3C…) et on indique quelle bobine est dans chaque emplacement de l'AMS ou en bobine externe. Sur l'étagère, ces bobines portent l'étiquette « dans P3C ».
 - **Mes caisses** : on ajoute ses caisses de rangement, on leur donne une couleur et on y range ses bobines. Sur l'étagère, le petit numéro coloré en bas à gauche d'une bobine indique sa caisse.
 
+## Aperçu
+
+| Mes machines | Mes caisses |
+|---|---|
+| ![Mes machines](docs/machines.png) | ![Mes caisses](docs/caisses.png) |
+
+*Captures avec un stock d'exemple.*
+
 ## Installation
 
-1. Télécharger le zip depuis la page **Releases** du dépôt.
+1. Télécharger [`Stock-filaments-Windows.zip`](https://github.com/Ciwil25/stock-filaments/raw/main/telechargement/Stock-filaments-Windows.zip) (dossier `telechargement/`).
 2. Le décompresser, puis double-cliquer sur `Stock filaments.exe`. Rien à installer.
 3. Au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur », car l'application n'est pas signée : cliquer sur « Informations complémentaires » puis « Exécuter quand même ».
 
